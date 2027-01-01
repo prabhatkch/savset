@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AdMath — Savset</title>
 <meta name="description" content="Find the maximum cost per click, cost per lead and break-even ROAS you can afford on Google and Meta Ads.">
-<link rel="icon" type="image/x-icon" href="favicon.svg">
+<link rel="icon" type="image/svg+xml" href="images/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&display=swap" rel="stylesheet">
@@ -168,6 +168,49 @@ footer{padding:3rem 4rem 2.5rem;background:var(--teal);color:var(--lavender);}
   .presets-section{padding:2.5rem 1.4rem;}
   footer{padding:2.5rem 1.4rem 2rem;}
 }
+
+/* ===================== BENTO LAYOUT, LAVENDER FIELD ===================== */
+:root{--tile:26px;--gap:1rem;}
+body{background:var(--lavender);}
+a:focus-visible,button:focus-visible{outline:3px solid var(--teal);outline-offset:3px;}
+nav a:focus-visible,.hero a:focus-visible,footer a:focus-visible{outline-color:var(--lavender);}
+.nav-product,.nav-back,.hero-eyebrow,.hero-badge,.hero-cta-sub,.hero-live-cap,.hero-preview-label,.hero-sub,.hero-live-text{opacity:.85;}
+.hero{padding-bottom:3.6rem;}
+.hero-bg-word{opacity:.055;}
+.tool{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-flow:dense;gap:var(--gap);max-width:1312px;padding:3rem 4rem;box-sizing:content-box;}
+.tool>*{grid-column:1/-1;margin:0!important;min-width:0;}
+.tool>.section-eyebrow{margin-top:1.8rem!important;}
+.section-eyebrow{font-family:'Fraunces',serif;font-weight:600;font-size:1.5rem;letter-spacing:-.01em;text-transform:none;opacity:1;margin-bottom:1rem;}
+.score-panel,.audit{border-radius:var(--tile);}
+.score-panel{align-content:center;}
+.score-label,.score-text,.check-label,.check-val{opacity:.88;}
+.audit{background:var(--cream);}
+.audit p{opacity:.9;font-size:1rem;}
+.ptab{opacity:1;border:1.5px solid var(--teal);font-size:.95rem;letter-spacing:0;text-transform:none;}
+.ptab:hover{opacity:1;background:rgba(0,37,42,.08);}.ptab.active:hover{background:var(--teal);}
+.traits-grid{border:none;border-radius:0;gap:var(--gap);background:none;overflow:visible;margin:0;}
+.trait-card,.trait-card:last-child{background:var(--cream);border:none;border-radius:var(--tile);padding:1.9rem;}
+.trait-card:nth-child(even){background:var(--teal);color:var(--lavender);}
+.trait-card:hover{background:var(--cream);}.trait-card:nth-child(even):hover{background:var(--teal);}
+.trait-step,.trait-desc{opacity:.88;}
+.trait-name{font-size:1.3rem;}.trait-desc{font-size:.95rem;}
+.presets-section{background:var(--lavender);border-top:none;padding:1rem 4rem 4rem;}
+.presets-section>*{max-width:1312px!important;}
+.preset{border-color:rgba(0,37,42,.5);font-size:.92rem;}
+.preset.active{background:var(--teal);color:var(--lavender);border-color:var(--teal);}
+.footer-product,.footer-back,.footer-note{opacity:.8;}
+@media(max-width:1000px){.tool>*{grid-column:1/-1!important;grid-row:auto!important;}}
+@media(max-width:860px){:root{--tile:20px;--gap:.7rem;}.tool{padding:1.4rem;box-sizing:border-box;}.presets-section{padding:1rem 1.4rem 3rem;}}
+.tool>.inputs-group{grid-column:span 7;background:var(--cream);border-radius:var(--tile);padding:2.2rem;}
+.tool>.inputs-group~.inputs-group{grid-column:span 5;}
+.inputs-group~.inputs-group .inputs-grid{grid-template-columns:1fr 1fr;}
+.field small{opacity:.8;min-height:3.9em;font-size:.82rem;}
+.input-wrap{border-color:rgba(0,37,42,.45);}
+.tool>.score-panel{grid-column:span 8;}
+.tool>.audit{grid-column:span 4;flex-direction:column;align-items:flex-start;justify-content:space-between;}
+.tip{opacity:.95;font-size:1rem;}
+@media(max-width:860px){.field small{min-height:0;}.inputs-group~.inputs-group .inputs-grid{grid-template-columns:1fr;}.tool>.inputs-group{padding:1.5rem;}}
+.inputs-grid>*{min-width:0;}.inputs-grid{gap:1rem;}.input-wrap{padding:0 .9rem;}
 </style>
 </head>
 <body>
@@ -206,11 +249,11 @@ footer{padding:3rem 4rem 2.5rem;background:var(--teal);color:var(--lavender);}
       Google Ads · Meta Ads · Break-even
     </div>
     <div class="hero-cta-strip">
-      <a class="hero-cta-main" href="https://www.savset.com#contact">
+      <a class="hero-cta-main" href="index.html?service=ads#contact">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
         Want us to run your ads?
       </a>
-      <a class="hero-cta-sub" href="https://www.savset.com#services">We manage Google &amp; Meta campaigns →</a>
+      <a class="hero-cta-sub" href="index.html#ads">We manage Google &amp; Meta campaigns →</a>
     </div>
   </div>
 
