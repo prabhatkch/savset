@@ -553,6 +553,16 @@ nav.menu-open .logo-badge{background:var(--teal);color:var(--lavender);}
   .orbit-q{font-size:1.2rem;}
   .moon{padding:.5rem .8rem;font-size:.86rem;}
 }
+
+/* Contact form on phones and tablets: service and plan options sit in one row you swipe sideways */
+@media(max-width:1100px),(pointer:coarse){
+  .svc-chips{--edge:2.4rem;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;margin:-6px calc(var(--edge)*-1);padding:6px var(--edge);scroll-padding:0 var(--edge);scrollbar-width:none;}
+  .svc-chips::-webkit-scrollbar{display:none;}
+  .svc-chip{flex:none;}
+  .svc-chip span{white-space:nowrap;}
+}
+@media(max-width:1100px) and (pointer:fine){.svc-chips{scrollbar-width:thin;scrollbar-color:rgba(219,217,255,.4) transparent;}.svc-chips::-webkit-scrollbar{display:block;height:6px;}}
+@media(max-width:760px){.svc-chips{--edge:1.5rem;}}
 </style>
 </head>
 <body>
@@ -982,6 +992,12 @@ const PLANS={
   social:{ask:'Which pages do you have now?',plans:{Starter:'$199/month',Growth:'$349/month',Authority:'$899/month'}},
   other:{ask:'What are you working on?',plans:{}}
 };
+/* Slides a row of options sideways so the chosen one is in view */
+function showChip(input){
+  if(!input)return;
+  const row=input.closest('.svc-chips'),r=row.getBoundingClientRect(),c=input.closest('.svc-chip').getBoundingClientRect();
+  row.scrollLeft+=c.left+c.width/2-r.left-r.width/2;
+}
 function pickService(key,plan){
   const cfg=PLANS[key];if(!cfg)return;
   const radio=document.querySelector(`#contact-form input[data-key="${key}"]`);radio.checked=true;
@@ -989,6 +1005,8 @@ function pickService(key,plan){
   const names=Object.keys(cfg.plans),set=document.getElementById('plan-set'),box=document.getElementById('plan-chips');
   set.hidden=!names.length;
   box.innerHTML=(names.length?[...names,'Not sure yet']:[]).map(n=>{const v=cfg.plans[n]?`${n}, ${cfg.plans[n]}`:n;return `<label class="svc-chip"><input type="radio" name="plan" value="${v}"${n===(plan||'Not sure yet')?' checked':''}><span>${v}</span></label>`;}).join('');
+  showChip(radio);
+  box.scrollLeft=0;if(plan)showChip(box.querySelector('input:checked'));
 }
 document.querySelectorAll('#contact-form input[name="service"]').forEach(r=>r.addEventListener('change',()=>pickService(r.dataset.key)));
 document.querySelectorAll('[data-service]').forEach(a=>a.addEventListener('click',()=>{
