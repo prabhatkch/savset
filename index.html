@@ -285,10 +285,6 @@ html{scroll-padding-top:84px;}
 @media(max-width:1100px){
   .hero{grid-template-columns:1fr;padding:8rem 4rem 3rem;overflow:hidden;min-height:0;}
   .hero h1{font-size:clamp(2.7rem,9vw,5.2rem);}
-  .orbit{max-width:none;aspect-ratio:auto;display:grid;grid-template-columns:1fr 1fr;gap:.8rem;padding:1rem 0 7rem;}
-  .orbit svg{inset:auto;left:50%;top:1rem;width:max(118%,620px);height:auto;transform:translateX(-50%);}
-  .orbit-q{position:relative;grid-column:1/-1;margin-bottom:5rem;text-align:left;}
-  .moon{position:relative;left:auto!important;top:auto!important;transform:none!important;padding:1rem .6rem;}
   .offer{grid-template-columns:1fr;gap:2.4rem;padding:2.8rem;}
   .contact-grid{grid-template-columns:1fr;gap:3rem;}
 }
@@ -297,7 +293,6 @@ html{scroll-padding-top:84px;}
   .hero-actions{align-items:stretch;width:100%;}
   .offer{padding:2rem 1.3rem;}
   .panel{padding:1.3rem;}
-  .orbit-q{margin-bottom:3.2rem;}
   .offer-btn{width:100%;}
   .cta{padding:4.5rem 1.4rem;}
   .quick-bar{position:fixed;left:0;right:0;bottom:0;z-index:300;display:grid;grid-template-columns:1.4fr 1fr;gap:.6rem;padding:.7rem 1rem calc(.7rem + env(safe-area-inset-bottom));background:var(--teal);transform:translateY(105%);visibility:hidden;transition:transform .25s,visibility .25s;}
@@ -496,13 +491,76 @@ footer.night .sun{opacity:0;transform:translateY(60px);}footer.night .moon-s{opa
 #mini-calc{flex:1;display:flex;flex-direction:column;justify-content:space-between;}
 #mini-calc output{font-size:clamp(3rem,6vw,5.4rem);}
 .cal{grid-template-columns:repeat(7,minmax(0,1fr));}.offer>*{min-width:0;}@media(max-width:420px){.cal i{aspect-ratio:1.15;padding:.1rem .2rem;}}
+
+/* ===== LOGO, PHONES AND ACCESSIBILITY (kept last so it wins) ===== */
+.logo-link,.nav-logo{display:inline-flex;align-items:center;gap:.65rem;min-height:44px;}
+.logo-badge{display:inline-flex;align-items:center;justify-content:center;flex:none;width:42px;height:42px;border-radius:13px;background:var(--teal);color:var(--lavender);transition:width .35s,height .35s,border-radius .35s,background .35s,color .35s;}
+.logo-badge svg{width:62%;height:62%;display:block;}
+nav.scrolled .logo-badge{width:34px;height:34px;border-radius:10px;background:var(--lavender);color:var(--teal);}
+.sr-only{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0;}
+.skip-link{position:fixed;left:1rem;top:-80px;z-index:10000;display:inline-flex;align-items:center;min-height:44px;padding:0 1.4rem;border-radius:100px;background:var(--teal);color:var(--lavender);border:2px solid var(--lavender);font-weight:500;text-decoration:none;}
+.skip-link:focus{top:.7rem;}
+#main:focus{outline:none;}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
+a,button,input,select,textarea,summary{touch-action:manipulation;}
+@media(max-width:960px),(pointer:coarse){
+  .ptab,.preset,.filter-btn,.cal-tabs button,.pricing-custom-link,.social-link,.tile-btn,.hero-cta-main,.hero-btn,.live-btn-p,.live-btn-s{min-height:44px;}
+  .offer-link,.hero-cta-sub,.footer-brand,.footer-back,.prod-go{display:inline-flex;align-items:center;min-height:44px;}
+  .footer-col a{display:flex;align-items:center;min-height:44px;margin:0!important;}
+  .svc-chip span{display:inline-flex;align-items:center;min-height:44px;}
+  .hex-copy{min-width:44px;min-height:44px;}
+  input:not([type=radio]):not([type=checkbox]):not([type=color]),select,textarea{font-size:max(1rem,16px)!important;}
+}
+
+/* Nav: fixed heights, so the sticky bars below it always line up */
+nav,nav.scrolled{padding-top:0;padding-bottom:0;height:88px;transition:height .35s,background .35s,box-shadow .35s,color .35s;}
+nav.scrolled{height:64px;}
+.nav-toggle{width:48px;height:48px;margin-right:-12px;}
+/* Burger menu: same lavender as the landing hero */
+.mobile-menu{inset:0;top:0;background:var(--lavender);justify-content:flex-start;gap:.7rem;padding:92px 1.4rem calc(2rem + env(safe-area-inset-bottom));overflow-y:auto;overscroll-behavior:contain;visibility:hidden;transition:opacity .35s,transform .35s,visibility .35s;}
+.mobile-menu.open{visibility:visible;}
+.mobile-menu>:first-child{margin-top:auto;}.mobile-menu>:last-child{margin-bottom:auto;}
+.mobile-menu a,.mobile-accordion-trigger{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 1rem;opacity:1;color:var(--teal);}
+.mobile-menu .mobile-book-btn{opacity:1;padding:.7rem 2rem;margin-top:.6rem;}
+.mobile-menu .mob-sub-link{min-height:44px;padding:0;font-size:1rem!important;opacity:.9!important;}
+.mob-chevron{opacity:.8;}
+.mobile-accordion-panel{visibility:hidden;transition:max-height .35s cubic-bezier(.65,0,.35,1),visibility .35s;}
+.mobile-accordion-panel.open{visibility:visible;margin-top:0;}
+.mobile-menu a:focus-visible,.mobile-menu button:focus-visible,nav:not(.scrolled) a:focus-visible,nav:not(.scrolled) button:focus-visible,nav.menu-open a:focus-visible,nav.menu-open button:focus-visible{outline-color:var(--teal);outline-offset:2px;}
+nav .nav-dropdown a:focus-visible{outline-color:var(--lavender)!important;}
+.nav-products-wrap:focus-within .nav-dropdown{opacity:1;pointer-events:all;transform:translateX(-50%) translateY(8px);}
+nav.menu-open{background:var(--lavender)!important;color:var(--teal)!important;}
+nav.menu-open .nav-toggle span{background:var(--teal);}
+nav.menu-open .logo-badge{background:var(--teal);color:var(--lavender);}
+@media(max-width:960px){
+  nav,nav.scrolled{padding-left:1.4rem;padding-right:1.4rem;}
+  nav{height:76px;}
+  .nav-links{display:none;}.nav-toggle{display:flex;}.mobile-menu{display:flex;}
+}
+@media(min-width:961px){.mobile-menu{display:none!important;}}
+@media(min-width:761px) and (max-width:960px){nav,nav.scrolled{padding-left:4rem;padding-right:4rem;}}
+
+/* Saturn: the same planet, whole, at every size. Its services stay on the ring. */
+.moon{min-height:44px;}
+@media(max-width:1100px){
+  .orbit{display:block;max-width:640px;margin:0 auto;padding:0;aspect-ratio:640/500;}
+  .orbit svg{inset:0;left:0;top:0;width:100%;height:auto;transform:none;}
+  .orbit-q{position:absolute;top:1%;margin:0;text-align:center;}
+  .moon{position:absolute;transform:translate(-50%,-50%)!important;padding:.85rem 1.35rem;}
+}
+@media(max-width:640px){
+  .orbit{width:calc(100% + 1.6rem);margin:0 -.8rem;}
+  .orbit-q{font-size:1.2rem;}
+  .moon{padding:.5rem .8rem;font-size:.86rem;}
+}
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <div id="cursor-dot"></div>
 <div id="cursor-ring"></div>
 <nav id="main-nav">
-  <a href="#home" class="logo-link" aria-label="Savset — back to home"><div class="logo">Savset</div></a>
+  <a href="#home" class="logo-link" aria-label="Savset — back to home"><span class="logo-badge" aria-hidden="true"><svg viewBox="19 11 46 45" fill="currentColor" stroke="currentColor" stroke-width=".4"><path d="M39.0219 36.2938L44.8957 31.0874L45.1627 30.8204H26.4733V27.6166C27.0073 22.0631 30.9677 20.2298 32.8811 20.0073H45.9637V27.75H51.437V14H33.9491C32.6675 14.1068 31.0122 14.6675 30.3447 14.9345C26.2864 16.6432 23.9369 19.7403 23.2694 21.0753C21.7743 22.9976 21.1335 27.3051 21 29.2185V36.0268L39.0219 36.2938Z"/><path d="M45.1631 30.8205L39.2893 36.0268L39.0224 36.2938H57.7117V39.4977C57.1778 45.0511 53.2174 46.8845 51.3039 47.107H38.2214V39.3642H32.7481V53.1143H50.236C51.5175 53.0075 53.1729 52.4468 53.8404 52.1798C57.8986 50.471 60.2482 47.3739 60.9156 46.039C62.4108 44.1167 63.0516 39.8092 63.1851 37.8958V31.0875L45.1631 30.8205Z"/></svg></span><div class="logo">Savset</div></a>
   <div class="nav-links">
     <div class="nav-products-wrap">
       <a href="#services">Services<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></a>
@@ -528,11 +586,11 @@ footer.night .sun{opacity:0;transform:translateY(60px);}footer.night .moon-s{opa
     <a href="#contact">Contact</a>
     <a href="https://calendly.com/savset" target="_blank" rel="noopener" class="nav-book-btn" onclick="return bookCall()"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;margin-right:5px;margin-top:-1px"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Book a call</a>
   </div>
-  <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  <button class="nav-toggle" id="nav-toggle" aria-label="Menu" aria-controls="mobile-menu" aria-expanded="false"><span></span><span></span><span></span></button>
 </nav>
 <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
   <div class="mobile-accordion">
-    <button class="mobile-accordion-trigger" aria-expanded="false" id="mob-services-trigger">Services<svg class="mob-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+    <button class="mobile-accordion-trigger" aria-expanded="false" aria-controls="mob-services-panel" id="mob-services-trigger">Services<svg class="mob-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></button>
     <div class="mobile-accordion-panel" id="mob-services-panel" aria-hidden="true">
       <a href="#motion" class="mob-sub-link"><span class="mob-sub-icon"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 10l-4 4L7 10"/><path d="M3 6h18M3 12h12M3 18h8"/></svg></span>Motion &amp; Film</a>
       <a href="#web" class="mob-sub-link"><span class="mob-sub-icon"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></span>Web Design &amp; Build</a>
@@ -541,7 +599,7 @@ footer.night .sun{opacity:0;transform:translateY(60px);}footer.night .moon-s{opa
     </div>
   </div>
   <div class="mobile-accordion">
-    <button class="mobile-accordion-trigger" aria-expanded="false" id="mob-products-trigger">Products<svg class="mob-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+    <button class="mobile-accordion-trigger" aria-expanded="false" aria-controls="mob-products-panel" id="mob-products-trigger">Products<svg class="mob-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></button>
     <div class="mobile-accordion-panel" id="mob-products-panel" aria-hidden="true">
       <a href="contrast-studio.html" class="mob-sub-link"><span class="mob-sub-icon"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a10 10 0 0 1 0 20z" fill="currentColor" opacity="0.6"/></svg></span>Contrast Studio</a>
       <a href="type-clash.html" class="mob-sub-link"><span class="mob-sub-icon"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg></span>TypeClash</a>
@@ -555,9 +613,10 @@ footer.night .sun{opacity:0;transform:translateY(60px);}footer.night .moon-s{opa
   <a href="#contact" class="mobile-link">Contact</a>
   <a href="https://calendly.com/savset" target="_blank" rel="noopener" class="mobile-link mobile-book-btn" onclick="return bookCall()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;margin-right:6px;margin-top:-2px"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Book a call</a>
 </div>
+<main id="main" tabindex="-1">
 <header class="hero" id="home">
   <div class="hero-copy">
-    <h1>The Creative Engine<br>Behind Modern <span class="cycle-wrap"><span class="cycle-list" aria-hidden="true"><span>Brands.</span><span>Ideas.</span><span>Voices.</span><span>Brands.</span></span></span></h1>
+    <h1>The Creative Engine<br>Behind Modern <span class="sr-only">Brands.</span><span class="cycle-wrap"><span class="cycle-list" aria-hidden="true"><span>Brands.</span><span>Ideas.</span><span>Voices.</span><span>Brands.</span></span></span></h1>
     <p class="hero-sub">We make your videos, build your website, run your ads and manage your social pages. Pick one, or hand us all four.</p>
     <div class="hero-actions">
       <a class="hero-btn hero-btn-primary" href="#contact">Start a project</a>
@@ -586,10 +645,10 @@ footer.night .sun{opacity:0;transform:translateY(60px);}footer.night .moon-s{opa
       </g>
     </svg>
     <p class="orbit-q">What do you need?</p>
-    <a class="moon" href="#motion" data-a="145" style="left:20.3%;top:76.9%">More videos</a>
-    <a class="moon" href="#web" data-a="215" style="left:14.7%;top:58.5%">A new website</a>
-    <a class="moon" href="#ads" data-a="325" style="left:79.7%;top:30.5%">Better ads</a>
-    <a class="moon" href="#social" data-a="35" style="left:85.3%;top:48.9%">Social handled</a>
+    <a class="moon" href="#motion" data-a="145" data-s="145" style="left:20.3%;top:76.9%">More videos</a>
+    <a class="moon" href="#web" data-a="215" data-s="228" style="left:14.7%;top:58.5%">A new website</a>
+    <a class="moon" href="#ads" data-a="325" data-s="325" style="left:79.7%;top:30.5%">Better ads</a>
+    <a class="moon" href="#social" data-a="35" data-s="48" style="left:85.3%;top:48.9%">Social handled</a>
   </div>
 </header>
 <section id="services" class="on-green">
@@ -670,13 +729,13 @@ footer.night .sun{opacity:0;transform:translateY(60px);}footer.night .moon-s{opa
 </div>
 <section id="pricing" class="on-lav">
   <div class="section-head"><h2>Transparent pricing</h2><p>No hidden fees. No vague "starting from." Pick a discipline and see exactly what you get.</p></div>
-  <div class="pricing-tabs" role="tablist">
-    <button class="ptab active" data-panel="motion" role="tab" aria-selected="true">Motion &amp; Film</button>
-    <button class="ptab" data-panel="web" role="tab" aria-selected="false">Web Design</button>
-    <button class="ptab" data-panel="ads" role="tab" aria-selected="false">Meta &amp; Google Ads</button>
-    <button class="ptab" data-panel="social" role="tab" aria-selected="false">Social Media</button>
+  <div class="pricing-tabs" role="tablist" aria-label="Pricing by service">
+    <button class="ptab active" data-panel="motion" role="tab" id="tab-motion" aria-controls="panel-motion" aria-selected="true">Motion &amp; Film</button>
+    <button class="ptab" data-panel="web" role="tab" id="tab-web" aria-controls="panel-web" aria-selected="false">Web Design</button>
+    <button class="ptab" data-panel="ads" role="tab" id="tab-ads" aria-controls="panel-ads" aria-selected="false">Meta &amp; Google Ads</button>
+    <button class="ptab" data-panel="social" role="tab" id="tab-social" aria-controls="panel-social" aria-selected="false">Social Media</button>
   </div>
-  <div class="pricing-panel active" id="panel-motion" role="tabpanel">
+  <div class="pricing-panel active" id="panel-motion" role="tabpanel" aria-labelledby="tab-motion">
     <div class="pricing-cards">
       <div class="pricing-card"><div class="pc-badge-placeholder"></div><p class="pc-tier">Starter</p><p class="pc-price"><sup>$</sup>199</p><p class="pc-price-label">per month</p><p class="pc-desc">For individuals and new creators who need consistent, polished content without the overhead.</p><div class="pc-divider"></div><ul class="pc-list"><li>4 short-form videos (Reels / Shorts)</li><li>Clean cuts, captions, and pacing</li><li>1 revision per video</li><li>Delivered within 5 business days</li></ul><a class="pc-cta" href="#contact" data-service="motion" data-plan="Starter">Choose Starter</a></div>
       <div class="pricing-card featured"><span class="pc-badge">Most popular</span><p class="pc-tier">Growth</p><p class="pc-price"><sup>$</sup>399</p><p class="pc-price-label">per month</p><p class="pc-desc">For personal brands and small businesses ready to show up everywhere, every week.</p><div class="pc-divider"></div><ul class="pc-list"><li>8 short-form videos per month</li><li>Motion graphics &amp; transitions</li><li>Hook optimisation + caption styling</li><li>2 revisions per video</li><li>Priority turnaround</li></ul><a class="pc-cta" href="#contact" data-service="motion" data-plan="Growth">Choose Growth</a></div>
@@ -685,14 +744,14 @@ footer.night .sun{opacity:0;transform:translateY(60px);}footer.night .moon-s{opa
     <div class="podcast-addon"><p><strong>Need podcast editing too?</strong>Full episode editing — audio, video, noise reduction, colour correction — with 3–5 shorts included per episode.</p><div class="podcast-addon-links"><a class="pricing-custom-link" href="#contact" data-service="motion" data-plan="Podcast Essentials">$299 / episode</a><a class="pricing-custom-link" href="#contact" data-service="motion" data-plan="Podcast Growth">$599 / month — up to 2 eps + 12 shorts</a></div></div>
     <div class="pricing-guarantee"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Month-to-month. No contracts. Cancel anytime.</div>
   </div>
-  <div class="pricing-panel" id="panel-web" role="tabpanel">
+  <div class="pricing-panel" id="panel-web" role="tabpanel" aria-labelledby="tab-web">
     <div class="pricing-cards">
       <div class="pricing-card"><div class="pc-badge-placeholder"></div><p class="pc-tier">Landing Page</p><p class="pc-price"><sup>$</sup>299</p><p class="pc-price-label">one-time</p><p class="pc-desc">One focused page that turns visitors into leads, bookings, or buyers.</p><div class="pc-divider"></div><ul class="pc-list"><li>Custom page design</li><li>Mobile-first &amp; fully responsive</li><li>Copy structure guidance</li><li>Delivered in 7 business days</li></ul><a class="pc-cta" href="#contact" data-service="web" data-plan="Landing Page">Get a landing page</a></div>
       <div class="pricing-card featured"><span class="pc-badge">Best value</span><p class="pc-tier">Business Website</p><p class="pc-price" style="font-size:clamp(1.9rem,4vw,2.7rem);">$399–699</p><p class="pc-price-label">one-time · scope-dependent</p><p class="pc-desc">A multi-page site that positions you credibly, communicates clearly, and works hard even when you're not.</p><div class="pc-divider"></div><ul class="pc-list"><li>3–5 custom pages</li><li>On-brand design system</li><li>Basic SEO setup &amp; meta tags</li><li>Contact forms &amp; integrations</li><li>CMS handoff if needed</li></ul><a class="pc-cta" href="#contact" data-service="web" data-plan="Business Website">Get a business website</a></div>
     </div>
     <div class="pricing-guarantee"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Tested across all major devices and browsers before handoff.</div>
   </div>
-  <div class="pricing-panel" id="panel-ads" role="tabpanel">
+  <div class="pricing-panel" id="panel-ads" role="tabpanel" aria-labelledby="tab-ads">
     <div class="pricing-cards">
       <div class="pricing-card"><div class="pc-badge-placeholder"></div><p class="pc-tier">Starter</p><p class="pc-price"><sup>$</sup>299</p><p class="pc-price-label">per month</p><p class="pc-desc">For small businesses testing paid ads for the first time — get your first campaigns live and generating data.</p><div class="pc-divider"></div><ul class="pc-list"><li>1 platform (Meta or Google)</li><li>Up to $500 ad spend managed</li><li>Campaign setup &amp; audience targeting</li><li>Monthly performance report</li></ul><a class="pc-cta" href="#contact" data-service="ads" data-plan="Starter">Choose Starter</a></div>
       <div class="pricing-card featured"><span class="pc-badge">Most popular</span><p class="pc-tier">Growth</p><p class="pc-price"><sup>$</sup>599</p><p class="pc-price-label">per month</p><p class="pc-desc">For brands ready to scale — both platforms, optimised weekly, with creative that converts.</p><div class="pc-divider"></div><ul class="pc-list"><li>Meta &amp; Google Ads — both platforms</li><li>Up to $2,000 ad spend managed</li><li>A/B testing on creatives &amp; audiences</li><li>Weekly optimisation &amp; reporting</li><li>Retargeting campaigns included</li></ul><a class="pc-cta" href="#contact" data-service="ads" data-plan="Growth">Choose Growth</a></div>
@@ -700,7 +759,7 @@ footer.night .sun{opacity:0;transform:translateY(60px);}footer.night .moon-s{opa
     </div>
     <div class="pricing-guarantee"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Ad spend goes directly to the platforms — our fee covers strategy, management, and reporting only.</div>
   </div>
-  <div class="pricing-panel" id="panel-social" role="tabpanel">
+  <div class="pricing-panel" id="panel-social" role="tabpanel" aria-labelledby="tab-social">
     <div class="pricing-cards">
       <div class="pricing-card"><div class="pc-badge-placeholder"></div><p class="pc-tier">Starter</p><p class="pc-price"><sup>$</sup>199</p><p class="pc-price-label">per month</p><p class="pc-desc">For small brands that need a consistent, professional presence without hiring in-house.</p><div class="pc-divider"></div><ul class="pc-list"><li>2 platforms managed</li><li>12 posts per month</li><li>Content calendar &amp; captions</li><li>Basic community replies</li><li>Monthly performance report</li></ul><a class="pc-cta" href="#contact" data-service="social" data-plan="Starter">Choose Starter</a></div>
       <div class="pricing-card featured"><span class="pc-badge">Most popular</span><p class="pc-tier">Growth</p><p class="pc-price"><sup>$</sup>349</p><p class="pc-price-label">per month</p><p class="pc-desc">For brands ready to grow — multiple platforms, richer content, and active community management.</p><div class="pc-divider"></div><ul class="pc-list"><li>3-4 platforms managed</li><li>20 posts + stories per month</li><li>Custom graphics &amp; short-form clips</li><li>Daily community engagement</li><li>Profile &amp; bio optimisation</li><li>Monthly report + strategy call</li></ul><a class="pc-cta" href="#contact" data-service="social" data-plan="Growth">Choose Growth</a></div>
@@ -787,14 +846,15 @@ footer.night .sun{opacity:0;transform:translateY(60px);}footer.night .moon-s{opa
 </div>
 </div>
 </section>
+</main>
 <div class="quick-bar" id="quick-bar"><a href="#contact">Start a project</a><a href="https://calendly.com/savset" target="_blank" rel="noopener" onclick="return bookCall()">Book a call</a></div>
 <footer id="foot">
   <div class="footer-top">
     <a href="#home" class="footer-logo-link"><div class="footer-logo">Savset</div></a>
     <div class="footer-links">
-      <div class="footer-col"><h5>Company</h5><a href="#motion">Motion &amp; Film</a><a href="#web">Web Design</a><a href="#ads">Meta &amp; Google Ads</a><a href="#social">Social Media</a><a href="#work">Work</a><a href="#approach">Approach</a><a href="#pricing">Pricing</a></div>
-      <div class="footer-col"><h5>Products</h5><a href="contrast-studio.html">Contrast Studio</a><a href="type-clash.html">TypeClash</a><a href="admath.html">AdMath</a><a href="hooklab.html">HookLab</a></div>
-      <div class="footer-col"><h5>Contact</h5><a href="mailto:savsetsystems@gmail.com">E-Mail</a><a href="https://www.youtube.com/@savsetsystems" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/savsetsystems" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/savsetsystems" target="_blank" rel="noopener">Facebook</a><a href="https://www.linkedin.com/company/savsetsystems" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.tiktok.com/@savsetsystems" target="_blank" rel="noopener">TikTok</a><a href="https://x.com/savsetsystems" target="_blank" rel="noopener">X</a></div>
+      <div class="footer-col"><h5 role="heading" aria-level="2">Company</h5><a href="#motion">Motion &amp; Film</a><a href="#web">Web Design</a><a href="#ads">Meta &amp; Google Ads</a><a href="#social">Social Media</a><a href="#work">Work</a><a href="#approach">Approach</a><a href="#pricing">Pricing</a></div>
+      <div class="footer-col"><h5 role="heading" aria-level="2">Products</h5><a href="contrast-studio.html">Contrast Studio</a><a href="type-clash.html">TypeClash</a><a href="admath.html">AdMath</a><a href="hooklab.html">HookLab</a></div>
+      <div class="footer-col"><h5 role="heading" aria-level="2">Contact</h5><a href="mailto:savsetsystems@gmail.com">E-Mail</a><a href="https://www.youtube.com/@savsetsystems" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/savsetsystems" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/savsetsystems" target="_blank" rel="noopener">Facebook</a><a href="https://www.linkedin.com/company/savsetsystems" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.tiktok.com/@savsetsystems" target="_blank" rel="noopener">TikTok</a><a href="https://x.com/savsetsystems" target="_blank" rel="noopener">X</a></div>
     </div>
   </div>
   <div class="nepal" id="nepal">
@@ -892,19 +952,25 @@ function bookCall(){if(window.Calendly){Calendly.initPopupWidget({url:'https://c
 /* ===== HERO: services drift gently along the ring, and hold still while the pointer is near ===== */
 (function(){
   const orbit=document.getElementById('orbit'),moons=[...orbit.querySelectorAll('.moon')];
-  const wide=window.matchMedia('(min-width:1101px)'),calm=window.matchMedia('(prefers-reduced-motion: reduce)');
+  const phone=window.matchMedia('(max-width:640px)'),calm=window.matchMedia('(prefers-reduced-motion: reduce)');
+  const SPEED=2000,SWING=9;   /* lower SPEED = faster; SWING = degrees of travel each way */
   let hold=false,t=0,last=0;
   orbit.addEventListener('pointerenter',()=>hold=true);orbit.addEventListener('pointerleave',()=>hold=false);
-  orbit.addEventListener('focusin',()=>hold=true);orbit.addEventListener('focusout',()=>hold=false);
-  const tilt=-20*Math.PI/180;
+  orbit.addEventListener('focusin',e=>hold=e.target.matches(':focus-visible'));orbit.addEventListener('focusout',()=>hold=false);
+  const tilt=-20*Math.PI/180,svg=orbit.querySelector('svg');
+  function place(){
+    const o=orbit.getBoundingClientRect(),k=svg.getBoundingClientRect().width/640,vw=document.documentElement.clientWidth;
+    const half=moons.map(m=>m.offsetWidth/2);
+    moons.forEach((m,i)=>{const a=(+(phone.matches?m.dataset.s:m.dataset.a)+Math.sin(t/SPEED)*SWING)*Math.PI/180,x=270*Math.cos(a),y=92*Math.sin(a);
+      const X=(320+x*Math.cos(tilt)-y*Math.sin(tilt))*k,Y=(290+x*Math.sin(tilt)+y*Math.cos(tilt))*k,edge=8+half[i];
+      m.style.left=Math.min(Math.max(X,edge-o.left),vw-edge-o.left)+'px';m.style.top=Y+'px';});
+  }
+  window.addEventListener('resize',place);if(document.fonts)document.fonts.ready.then(place);
   (function tick(ts){
-    if(!hold&&wide.matches&&!calm.matches&&!document.hidden){
-      t+=Math.min(ts-last||0,50);
-      moons.forEach(m=>{const a=(+m.dataset.a+Math.sin(t/3200)*7)*Math.PI/180,x=270*Math.cos(a),y=92*Math.sin(a);
-        m.style.left=((320+x*Math.cos(tilt)-y*Math.sin(tilt))/6.4)+'%';m.style.top=((290+x*Math.sin(tilt)+y*Math.cos(tilt))/5.4)+'%';});
-    }
+    if(!hold&&!calm.matches&&!document.hidden&&scrollY<innerHeight*2){t+=Math.min(ts-last||0,50);place();}
     last=ts;requestAnimationFrame(tick);
   })(0);
+  place();
 })();
 
 /* ===== ENQUIRY FORM: every service and plan button fills this in =====
@@ -1043,6 +1109,25 @@ document.addEventListener('click',e=>{
   }
   /* Phones: open on the Kathmandu valley, swipe either way */
   const sc=box.querySelector('.nepal-scroll');if(sc.scrollWidth>sc.clientWidth)sc.scrollLeft=sc.scrollWidth*.5-sc.clientWidth/2;
+})();
+
+/* ===== ACCESSIBILITY HELPERS ===== */
+/* Arrow keys move between tabs */
+document.querySelectorAll('[role="tablist"]').forEach(list=>{
+  const tabs=[...list.querySelectorAll('[role="tab"]')],sync=()=>tabs.forEach(t=>t.tabIndex=t.getAttribute('aria-selected')==='true'?0:-1);
+  sync();list.addEventListener('click',()=>setTimeout(sync));
+  new MutationObserver(sync).observe(list,{subtree:true,attributes:true,attributeFilter:['aria-selected']});
+  list.addEventListener('keydown',e=>{
+    const i=tabs.indexOf(document.activeElement),n={ArrowRight:i+1,ArrowDown:i+1,ArrowLeft:i-1,ArrowUp:i-1,Home:0,End:tabs.length-1}[e.key];
+    if(i<0||n===undefined)return;e.preventDefault();const t=tabs[(n+tabs.length)%tabs.length];t.click();t.focus();
+  });
+});
+/* While the menu is open, the page behind it can't be reached by keyboard or screen reader */
+(function(){
+  const rest=[...document.body.children].filter(el=>el!==nav&&el!==mobileMenu&&!/^(SCRIPT|STYLE)$/.test(el.tagName));
+  new MutationObserver(()=>{const open=nav.classList.contains('menu-open');if(rest[0].inert!==open)rest.forEach(el=>el.inert=open);}).observe(nav,{attributes:true,attributeFilter:['class']});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&mobileMenu.contains(document.activeElement))toggle.focus();},true);
+  matchMedia('(min-width:961px)').addEventListener('change',e=>{if(e.matches&&menuOpen)closeMenu();});
 })();
 </script>
 </body>
