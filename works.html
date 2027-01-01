@@ -321,14 +321,65 @@ footer.night .sun{opacity:0;transform:translateY(60px);}footer.night .moon-s{opa
 .say.c2{padding:1.1rem;}
 @media(max-width:1000px){.bento>.sample{grid-column:1/-1;}}
 @media(max-width:480px){.s-grid>div{padding:.55rem;border-radius:10px;font-size:.9rem;}.s-month{padding:1.1rem;}}
+
+/* ===== LOGO, PHONES AND ACCESSIBILITY (kept last so it wins) ===== */
+.logo-link,.nav-logo{display:inline-flex;align-items:center;gap:.65rem;min-height:44px;}
+.logo-badge{display:inline-flex;align-items:center;justify-content:center;flex:none;width:42px;height:42px;border-radius:13px;background:var(--teal);color:var(--lavender);transition:width .35s,height .35s,border-radius .35s,background .35s,color .35s;}
+.logo-badge svg{width:62%;height:62%;display:block;}
+nav.scrolled .logo-badge{width:34px;height:34px;border-radius:10px;background:var(--lavender);color:var(--teal);}
+.sr-only{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0;}
+.skip-link{position:fixed;left:1rem;top:-80px;z-index:10000;display:inline-flex;align-items:center;min-height:44px;padding:0 1.4rem;border-radius:100px;background:var(--teal);color:var(--lavender);border:2px solid var(--lavender);font-weight:500;text-decoration:none;}
+.skip-link:focus{top:.7rem;}
+#main:focus{outline:none;}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
+a,button,input,select,textarea,summary{touch-action:manipulation;}
+@media(max-width:960px),(pointer:coarse){
+  .ptab,.preset,.filter-btn,.cal-tabs button,.pricing-custom-link,.social-link,.tile-btn,.hero-cta-main,.hero-btn,.live-btn-p,.live-btn-s{min-height:44px;}
+  .offer-link,.hero-cta-sub,.footer-brand,.footer-back,.prod-go{display:inline-flex;align-items:center;min-height:44px;}
+  .footer-col a{display:flex;align-items:center;min-height:44px;margin:0!important;}
+  .svc-chip span{display:inline-flex;align-items:center;min-height:44px;}
+  .hex-copy{min-width:44px;min-height:44px;}
+  input:not([type=radio]):not([type=checkbox]):not([type=color]),select,textarea{font-size:max(1rem,16px)!important;}
+}
+
+/* Nav: fixed heights, so the sticky bars below it always line up */
+nav,nav.scrolled{padding-top:0;padding-bottom:0;height:88px;transition:height .35s,background .35s,box-shadow .35s,color .35s;}
+nav.scrolled{height:64px;}
+.nav-toggle{width:48px;height:48px;margin-right:-12px;}
+/* Burger menu: same lavender as the landing hero */
+.mobile-menu{inset:0;top:0;background:var(--lavender);justify-content:flex-start;gap:.7rem;padding:92px 1.4rem calc(2rem + env(safe-area-inset-bottom));overflow-y:auto;overscroll-behavior:contain;visibility:hidden;transition:opacity .35s,transform .35s,visibility .35s;}
+.mobile-menu.open{visibility:visible;}
+.mobile-menu>:first-child{margin-top:auto;}.mobile-menu>:last-child{margin-bottom:auto;}
+.mobile-menu a,.mobile-accordion-trigger{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 1rem;opacity:1;color:var(--teal);}
+.mobile-menu .mobile-book-btn{opacity:1;padding:.7rem 2rem;margin-top:.6rem;}
+.mobile-menu .mob-sub-link{min-height:44px;padding:0;font-size:1rem!important;opacity:.9!important;}
+.mob-chevron{opacity:.8;}
+.mobile-accordion-panel{visibility:hidden;transition:max-height .35s cubic-bezier(.65,0,.35,1),visibility .35s;}
+.mobile-accordion-panel.open{visibility:visible;margin-top:0;}
+.mobile-menu a:focus-visible,.mobile-menu button:focus-visible,nav:not(.scrolled) a:focus-visible,nav:not(.scrolled) button:focus-visible,nav.menu-open a:focus-visible,nav.menu-open button:focus-visible{outline-color:var(--teal);outline-offset:2px;}
+nav .nav-dropdown a:focus-visible{outline-color:var(--lavender)!important;}
+.nav-products-wrap:focus-within .nav-dropdown{opacity:1;pointer-events:all;transform:translateX(-50%) translateY(8px);}
+nav.menu-open{background:var(--lavender)!important;color:var(--teal)!important;}
+nav.menu-open .nav-toggle span{background:var(--teal);}
+nav.menu-open .logo-badge{background:var(--teal);color:var(--lavender);}
+@media(max-width:960px){
+  nav,nav.scrolled{padding-left:1.4rem;padding-right:1.4rem;}
+  nav{height:76px;}
+  .nav-links{display:none;}.nav-toggle{display:flex;}.mobile-menu{display:flex;}
+}
+@media(min-width:961px){.mobile-menu{display:none!important;}}
+@media(min-width:761px) and (max-width:960px){nav,nav.scrolled{padding-left:4rem;padding-right:4rem;}}
+
+.footer-col h5{opacity:.8;}
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <div id="cursor-dot"></div>
 <div id="cursor-ring"></div>
 
 <nav id="main-nav">
-  <a href="index.html#home" class="logo-link" aria-label="Savset — back to home"><div class="logo">Savset</div></a>
+  <a href="index.html#home" class="logo-link" aria-label="Savset — back to home"><span class="logo-badge" aria-hidden="true"><svg viewBox="19 11 46 45" fill="currentColor" stroke="currentColor" stroke-width=".4"><path d="M39.0219 36.2938L44.8957 31.0874L45.1627 30.8204H26.4733V27.6166C27.0073 22.0631 30.9677 20.2298 32.8811 20.0073H45.9637V27.75H51.437V14H33.9491C32.6675 14.1068 31.0122 14.6675 30.3447 14.9345C26.2864 16.6432 23.9369 19.7403 23.2694 21.0753C21.7743 22.9976 21.1335 27.3051 21 29.2185V36.0268L39.0219 36.2938Z"/><path d="M45.1631 30.8205L39.2893 36.0268L39.0224 36.2938H57.7117V39.4977C57.1778 45.0511 53.2174 46.8845 51.3039 47.107H38.2214V39.3642H32.7481V53.1143H50.236C51.5175 53.0075 53.1729 52.4468 53.8404 52.1798C57.8986 50.471 60.2482 47.3739 60.9156 46.039C62.4108 44.1167 63.0516 39.8092 63.1851 37.8958V31.0875L45.1631 30.8205Z"/></svg></span><div class="logo">Savset</div></a>
   <div class="nav-links">
     <div class="nav-products-wrap">
       <a href="index.html#products">Products<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></a>
@@ -350,21 +401,21 @@ footer.night .sun{opacity:0;transform:translateY(60px);}footer.night .moon-s{opa
     <a href="index.html#approach">Approach</a>
     <a href="index.html#pricing">Pricing</a>
     <a href="index.html#contact">Contact</a>
-    <a href="#" class="nav-book-btn" onclick="Calendly.initPopupWidget({url:'https://calendly.com/savset'});return false;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;margin-right:5px;margin-top:-1px"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Book a call</a>
+    <a href="https://calendly.com/savset" target="_blank" rel="noopener" class="nav-book-btn" onclick="return bookCall()"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;margin-right:5px;margin-top:-1px"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Book a call</a>
   </div>
-  <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  <button class="nav-toggle" id="nav-toggle" aria-label="Menu" aria-controls="mobile-menu" aria-expanded="false"><span></span><span></span><span></span></button>
 </nav>
 
 <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
   <div class="mobile-accordion">
-    <button class="mobile-accordion-trigger" aria-expanded="false" id="mob-products-trigger">Products<svg class="mob-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+    <button class="mobile-accordion-trigger" aria-expanded="false" aria-controls="mob-products-panel" id="mob-products-trigger">Products<svg class="mob-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></button>
     <div class="mobile-accordion-panel" id="mob-products-panel" aria-hidden="true">
       <a href="contrast-studio.html" class="mob-sub-link"><span class="mob-sub-icon"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a10 10 0 0 1 0 20z" fill="currentColor" opacity="0.6"/></svg></span>Contrast Studio</a>
       <a href="type-clash.html" class="mob-sub-link"><span class="mob-sub-icon"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg></span>TypeClash</a>
     </div>
   </div>
   <div class="mobile-accordion">
-    <button class="mobile-accordion-trigger" aria-expanded="false" id="mob-services-trigger">Services<svg class="mob-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></button>
+    <button class="mobile-accordion-trigger" aria-expanded="false" aria-controls="mob-services-panel" id="mob-services-trigger">Services<svg class="mob-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></button>
     <div class="mobile-accordion-panel" id="mob-services-panel" aria-hidden="true">
       <a href="index.html#motion" class="mob-sub-link"><span class="mob-sub-icon"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 10l-4 4L7 10"/><path d="M3 6h18M3 12h12M3 18h8"/></svg></span>Motion &amp; Film</a>
       <a href="index.html#web" class="mob-sub-link"><span class="mob-sub-icon"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></span>Web Design &amp; Build</a>
@@ -376,9 +427,10 @@ footer.night .sun{opacity:0;transform:translateY(60px);}footer.night .moon-s{opa
   <a href="index.html#approach">Approach</a>
   <a href="index.html#pricing">Pricing</a>
   <a href="index.html#contact">Contact</a>
-  <a href="#" class="mobile-book-btn" onclick="Calendly.initPopupWidget({url:'https://calendly.com/savset'});return false;">Book a call</a>
+  <a href="https://calendly.com/savset" target="_blank" rel="noopener" class="mobile-book-btn" onclick="return bookCall()">Book a call</a>
 </div>
 
+<main id="main" tabindex="-1">
 <header class="page-hero on-lav">
   <div class="blob" aria-hidden="true"></div>
   <div class="hero-text">
@@ -401,26 +453,27 @@ footer.night .sun{opacity:0;transform:translateY(60px);}footer.night .moon-s{opa
   </div>
 </div>
 
-<main class="works-main on-green"><div class="bento" id="works-root"></div></main>
+<div class="works-main on-green"><h2 class="sr-only">All works</h2><div class="bento" id="works-root"></div></div>
 
 <section class="cta on-lav" id="contact">
   <h2>Like what you see?<br>Let's make yours.</h2>
   <div class="cta-actions">
     <a class="cta-btn" href="index.html#contact"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg> Start a project</a>
-    <a class="cta-btn-outline" href="#" onclick="Calendly.initPopupWidget({url:'https://calendly.com/savset'});return false;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg> Book a call</a>
+    <a class="cta-btn-outline" href="https://calendly.com/savset" target="_blank" rel="noopener" onclick="return bookCall()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg> Book a call</a>
   </div>
 </section>
 
+</main>
 <footer class="night">
   <div class="footer-top">
     <a href="index.html#home" class="footer-logo-link"><div class="footer-logo">Savset</div></a>
     <div class="footer-links">
       <div class="footer-col">
-        <h5>Company</h5>
+        <h5 role="heading" aria-level="2">Company</h5>
         <a href="index.html#motion">Motion &amp; Film</a><a href="index.html#web">Web Design &amp; Build</a><a href="index.html#ads">Meta &amp; Google Ads</a><a href="index.html#social">Social Media</a><a href="works.html">Work</a><a href="index.html#approach">Approach</a><a href="index.html#pricing">Pricing</a>
       </div>
       <div class="footer-col">
-        <h5>Contact</h5>
+        <h5 role="heading" aria-level="2">Contact</h5>
         <a href="mailto:savsetsystems@gmail.com">E-Mail</a><a href="https://www.youtube.com/@savsetsystems" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/savsetsystems" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/savsetsystems" target="_blank" rel="noopener">Facebook</a><a href="https://www.linkedin.com/company/savsetsystems" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.tiktok.com/@savsetsystems" target="_blank" rel="noopener">TikTok</a><a href="https://x.com/savsetsystems" target="_blank" rel="noopener">X</a>
       </div>
     </div>
@@ -708,6 +761,25 @@ if(window.matchMedia('(hover: none)').matches){dot.style.display='none';ring.sty
   }
   /* Phones: open on the Kathmandu valley, swipe either way */
   const sc=box.querySelector('.nepal-scroll');if(sc.scrollWidth>sc.clientWidth)sc.scrollLeft=sc.scrollWidth*.5-sc.clientWidth/2;
+})();
+
+/* ===== ACCESSIBILITY HELPERS ===== */
+/* Arrow keys move between tabs */
+document.querySelectorAll('[role="tablist"]').forEach(list=>{
+  const tabs=[...list.querySelectorAll('[role="tab"]')],sync=()=>tabs.forEach(t=>t.tabIndex=t.getAttribute('aria-selected')==='true'?0:-1);
+  sync();list.addEventListener('click',()=>setTimeout(sync));
+  new MutationObserver(sync).observe(list,{subtree:true,attributes:true,attributeFilter:['aria-selected']});
+  list.addEventListener('keydown',e=>{
+    const i=tabs.indexOf(document.activeElement),n={ArrowRight:i+1,ArrowDown:i+1,ArrowLeft:i-1,ArrowUp:i-1,Home:0,End:tabs.length-1}[e.key];
+    if(i<0||n===undefined)return;e.preventDefault();const t=tabs[(n+tabs.length)%tabs.length];t.click();t.focus();
+  });
+});
+/* While the menu is open, the page behind it can't be reached by keyboard or screen reader */
+(function(){
+  const rest=[...document.body.children].filter(el=>el!==nav&&el!==mobileMenu&&!/^(SCRIPT|STYLE)$/.test(el.tagName));
+  new MutationObserver(()=>{const open=nav.classList.contains('menu-open');if(rest[0].inert!==open)rest.forEach(el=>el.inert=open);}).observe(nav,{attributes:true,attributeFilter:['class']});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&mobileMenu.contains(document.activeElement))toggle.focus();},true);
+  matchMedia('(min-width:961px)').addEventListener('change',e=>{if(e.matches&&menuOpen)closeMenu();});
 })();
 </script>
 </body>
