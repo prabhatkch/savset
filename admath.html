@@ -211,26 +211,61 @@ nav a:focus-visible,.hero a:focus-visible,footer a:focus-visible{outline-color:v
 .tip{opacity:.95;font-size:1rem;}
 @media(max-width:860px){.field small{min-height:0;}.inputs-group~.inputs-group .inputs-grid{grid-template-columns:1fr;}.tool>.inputs-group{padding:1.5rem;}}
 .inputs-grid>*{min-width:0;}.inputs-grid{gap:1rem;}.input-wrap{padding:0 .9rem;}
+
+/* ===== LOGO, PHONES AND ACCESSIBILITY (kept last so it wins) ===== */
+.logo-link,.nav-logo{display:inline-flex;align-items:center;gap:.65rem;min-height:44px;}
+.logo-badge{display:inline-flex;align-items:center;justify-content:center;flex:none;width:42px;height:42px;border-radius:13px;background:var(--teal);color:var(--lavender);transition:width .35s,height .35s,border-radius .35s,background .35s,color .35s;}
+.logo-badge svg{width:62%;height:62%;display:block;}
+nav.scrolled .logo-badge{width:34px;height:34px;border-radius:10px;background:var(--lavender);color:var(--teal);}
+.sr-only{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0;}
+.skip-link{position:fixed;left:1rem;top:-80px;z-index:10000;display:inline-flex;align-items:center;min-height:44px;padding:0 1.4rem;border-radius:100px;background:var(--teal);color:var(--lavender);border:2px solid var(--lavender);font-weight:500;text-decoration:none;}
+.skip-link:focus{top:.7rem;}
+#main:focus{outline:none;}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
+a,button,input,select,textarea,summary{touch-action:manipulation;}
+@media(max-width:960px),(pointer:coarse){
+  .ptab,.preset,.filter-btn,.cal-tabs button,.pricing-custom-link,.social-link,.tile-btn,.hero-cta-main,.hero-btn,.live-btn-p,.live-btn-s{min-height:44px;}
+  .offer-link,.hero-cta-sub,.footer-brand,.footer-back,.prod-go{display:inline-flex;align-items:center;min-height:44px;}
+  .footer-col a{display:flex;align-items:center;min-height:44px;margin:0!important;}
+  .svc-chip span{display:inline-flex;align-items:center;min-height:44px;}
+  .hex-copy{min-width:44px;min-height:44px;}
+  input:not([type=radio]):not([type=checkbox]):not([type=color]),select,textarea{font-size:max(1rem,16px)!important;}
+}
+
+nav{padding-top:0!important;padding-bottom:0!important;height:72px;transition:height .35s;}
+nav.scrolled{height:60px;}
+nav .logo-badge{width:38px;height:38px;border-radius:12px;background:var(--teal-soft,#0A3940);}
+nav.scrolled .logo-badge{width:32px;height:32px;}
+.nav-back{min-height:44px;min-width:44px;justify-content:center;opacity:1;}
+.nav-product{white-space:nowrap;}
+@media(max-width:480px){.nav-left{gap:.8rem;min-width:0;}.nav-product{letter-spacing:.08em;font-size:.75rem;}}
+@media(max-width:360px){.nav-sep,.nav-product{display:none;}nav{padding-left:1rem!important;padding-right:1rem!important;}}
+.hero-bar-title{opacity:.75!important;}
+.score-num span,.hero-live-num span{opacity:.75!important;}
+.swatch-hint{background:rgba(0,37,42,.85)!important;color:#fff!important;opacity:1!important;}
+.preset-fonts,.role-tag{opacity:.85;}.role-tag.active{opacity:1;}.live-kicker{opacity:.75;}
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 
 <div id="cursor-dot"></div>
 <div id="cursor-ring"></div>
 
 <nav>
   <div class="nav-left">
-    <a href="https://www.savset.com" class="nav-logo">Savset</a>
+    <a href="https://www.savset.com" class="nav-logo"><span class="logo-badge" aria-hidden="true"><svg viewBox="19 11 46 45" fill="currentColor" stroke="currentColor" stroke-width=".4"><path d="M39.0219 36.2938L44.8957 31.0874L45.1627 30.8204H26.4733V27.6166C27.0073 22.0631 30.9677 20.2298 32.8811 20.0073H45.9637V27.75H51.437V14H33.9491C32.6675 14.1068 31.0122 14.6675 30.3447 14.9345C26.2864 16.6432 23.9369 19.7403 23.2694 21.0753C21.7743 22.9976 21.1335 27.3051 21 29.2185V36.0268L39.0219 36.2938Z"/><path d="M45.1631 30.8205L39.2893 36.0268L39.0224 36.2938H57.7117V39.4977C57.1778 45.0511 53.2174 46.8845 51.3039 47.107H38.2214V39.3642H32.7481V53.1143H50.236C51.5175 53.0075 53.1729 52.4468 53.8404 52.1798C57.8986 50.471 60.2482 47.3739 60.9156 46.039C62.4108 44.1167 63.0516 39.8092 63.1851 37.8958V31.0875L45.1631 30.8205Z"/></svg></span>Savset</a>
     <div class="nav-sep"></div>
     <span class="nav-product">AdMath</span>
   </div>
-  <a href="https://www.savset.com" class="nav-back">
+  <a href="https://www.savset.com" class="nav-back" aria-label="Back to Savset">
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
     <span>Back to Savset</span>
   </a>
 </nav>
 
 <!-- HERO — live result -->
+<main id="main" tabindex="-1">
 <header class="hero">
   <div class="hero-bar">
     <div class="hero-bar-dots">
@@ -317,7 +352,7 @@ nav a:focus-visible,.hero a:focus-visible,footer a:focus-visible{outline-color:v
   <!-- AUDIT CTA -->
   <div class="audit">
     <div>
-      <h3 id="audit-title">Want us to run your ads?</h3>
+      <h3 id="audit-title" role="heading" aria-level="2">Want us to run your ads?</h3>
       <p id="audit-text">We build and manage Google and Meta campaigns that stay under your break-even. Start with a free plan.</p>
     </div>
     <div class="audit-actions">
@@ -367,6 +402,7 @@ nav a:focus-visible,.hero a:focus-visible,footer a:focus-visible{outline-color:v
 </section>
 
 <!-- FOOTER -->
+</main>
 <footer>
   <div class="footer-inner">
     <div>
@@ -528,6 +564,25 @@ $('book-call').addEventListener('click', e => {
 })();
 
 calc();
+
+/* ===== ACCESSIBILITY HELPERS ===== */
+/* Arrow keys move between tabs */
+document.querySelectorAll('[role="tablist"]').forEach(list=>{
+  const tabs=[...list.querySelectorAll('[role="tab"]')],sync=()=>tabs.forEach(t=>t.tabIndex=t.getAttribute('aria-selected')==='true'?0:-1);
+  sync();list.addEventListener('click',()=>setTimeout(sync));
+  new MutationObserver(sync).observe(list,{subtree:true,attributes:true,attributeFilter:['aria-selected']});
+  list.addEventListener('keydown',e=>{
+    const i=tabs.indexOf(document.activeElement),n={ArrowRight:i+1,ArrowDown:i+1,ArrowLeft:i-1,ArrowUp:i-1,Home:0,End:tabs.length-1}[e.key];
+    if(i<0||n===undefined)return;e.preventDefault();const t=tabs[(n+tabs.length)%tabs.length];t.click();t.focus();
+  });
+});
+/* Say which example is picked */
+(function(){
+  const all=[...document.querySelectorAll('.preset')],sync=()=>all.forEach(b=>b.setAttribute('aria-pressed',b.classList.contains('active')));
+  sync();all.forEach(b=>new MutationObserver(sync).observe(b,{attributes:true,attributeFilter:['class']}));
+  const bar=document.querySelector('nav'),onScroll=()=>bar.classList.toggle('scrolled',window.scrollY>60);
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+})();
 </script>
 </body>
 </html>
